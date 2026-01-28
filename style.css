@@ -1,0 +1,327 @@
+/* ============================================
+   BREW CO. — COFFEE SHOP | DARK MODE
+   Flexbox, Responsive, Minimal & Elegan
+   ============================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --bg-dark: #0f0f0f;
+  --bg-card: #1a1a1a;
+  --bg-nav: rgba(15, 15, 15, 0.95);
+  --text: #f5f0eb;
+  --text-muted: #a39e97;
+  --accent-brown: #8b6914;
+  --accent-cream: #d4b896;
+  --accent-light: #e8dcc8;
+  --border: rgba(212, 184, 150, 0.15);
+  --max-width: 1100px;
+  --pad-mobile: 1.25rem;
+  --pad-desktop: 2rem;
+  --font: "DM Sans", system-ui, sans-serif;
+}
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg-dark);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Layout Container ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--pad-mobile);
+  padding-right: var(--pad-mobile);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--pad-desktop);
+    padding-right: var(--pad-desktop);
+  }
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-nav);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.navbar-inner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.logo {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent-cream);
+  letter-spacing: 0.02em;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.nav-menu a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--accent-cream);
+}
+
+/* Navbar mobile: stack kalau sempit (opsional, sudah flex-wrap) */
+@media (max-width: 480px) {
+  .nav-menu {
+    gap: 1rem;
+  }
+  .nav-menu a {
+    font-size: 0.9rem;
+  }
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+  background: linear-gradient(180deg, var(--bg-dark) 0%, #151515 100%);
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 480px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--accent-brown);
+  color: var(--accent-light);
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139, 105, 20, 0.35);
+}
+
+/* ========== SECTION MENU KOPI ========== */
+.menu {
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+  background: var(--bg-dark);
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* Grid card pakai Flexbox */
+.menu-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.card {
+  flex: 1 1 260px;
+  max-width: 280px;
+  background: var(--bg-card);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(212, 184, 150, 0.3);
+  transform: translateY(-4px);
+}
+
+/* Wrapper gambar: tinggi tetap, overflow hidden */
+.card-image {
+  width: 100%;
+  height: 160px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent-cream);
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  flex-grow: 1;
+}
+
+.card-price {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-light);
+}
+
+/* Tablet: 2 kolom; Desktop: 4 kolom — flex wrap mengatur otomatis */
+@media (min-width: 640px) {
+  .menu-grid {
+    justify-content: flex-start;
+  }
+}
+
+/* ========== ABOUT SECTION ========== */
+.about {
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+  background: linear-gradient(180deg, #151515 0%, var(--bg-dark) 100%);
+  border-top: 1px solid var(--border);
+}
+
+.about-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.about-text {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.footer-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-cream);
+}
+
+.footer-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.footer-copy {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
